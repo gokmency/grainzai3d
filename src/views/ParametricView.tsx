@@ -99,13 +99,19 @@ export default function ParametricView({
     };
   }, []);
 
-  // Calculate panel sizes based on container width
+  // Calculate panel sizes based on container width (clamp so min/max never exceed 100%)
   const chatPanelSizes = useMemo(() => {
     if (containerWidth === 0)
-      return { defaultSize: 30, minSize: 0, maxSize: 100 };
+      return { defaultSize: 30, minSize: 5, maxSize: 95 };
 
-    const minSize = (PANEL_SIZES.CHAT.MIN / containerWidth) * 100;
-    const maxSize = (PANEL_SIZES.CHAT.MAX / containerWidth) * 100;
+    const minSize = Math.min(
+      95,
+      (PANEL_SIZES.CHAT.MIN / containerWidth) * 100,
+    );
+    const maxSize = Math.min(
+      95,
+      Math.max(minSize, (PANEL_SIZES.CHAT.MAX / containerWidth) * 100),
+    );
     const defaultSize = Math.min(
       Math.max(PANEL_SIZES.CHAT.DEFAULT, minSize),
       maxSize,
@@ -119,7 +125,7 @@ export default function ParametricView({
 
   const parametersPanelSizes = useMemo(() => {
     if (containerWidth === 0)
-      return { defaultSize: 25, minSize: 15, maxSize: 30 };
+      return { defaultSize: 25, minSize: 10, maxSize: 40 };
 
     // Calculate space taken by other panels at their minimums
     const chatMinPixels = PANEL_SIZES.CHAT.MIN;
@@ -127,14 +133,19 @@ export default function ParametricView({
     const availableForParameters =
       containerWidth - chatMinPixels - previewMinPixels;
 
-    // Use the smaller of our desired max (308px) or available space
     const maxPixelsAvailable = Math.min(
       PANEL_SIZES.PARAMETERS.MAX,
-      availableForParameters,
+      Math.max(0, availableForParameters),
     );
 
-    const minSize = (PANEL_SIZES.PARAMETERS.MIN / containerWidth) * 100;
-    const maxSize = (maxPixelsAvailable / containerWidth) * 100;
+    const minSize = Math.min(
+      45,
+      (PANEL_SIZES.PARAMETERS.MIN / containerWidth) * 100,
+    );
+    const maxSize = Math.min(
+      45,
+      Math.max(minSize, (maxPixelsAvailable / containerWidth) * 100),
+    );
     const defaultSize = Math.min(
       Math.max(PANEL_SIZES.PARAMETERS.DEFAULT, minSize),
       maxSize,
@@ -187,7 +198,7 @@ export default function ParametricView({
 
   return (
     <div
-      className="flex h-full w-full overflow-hidden bg-[#292828]"
+      className="flex h-full w-full overflow-hidden bg-[#020617]"
       ref={setContainerRef}
     >
       {isTabletOrMobile ? (
@@ -267,14 +278,17 @@ export default function ParametricView({
             )}
           </PanelResizeHandle>
           <Panel
-            defaultSize={
+            defaultSize={Math.min(
+              98,
               PANEL_SIZES.PREVIEW.DEFAULT +
-              (hasArtifact ? 0 : parametersPanelSizes.defaultSize)
-            }
-            minSize={
+                (hasArtifact ? 0 : parametersPanelSizes.defaultSize),
+            )}
+            minSize={Math.min(
+              98,
               PANEL_SIZES.PREVIEW.MIN +
-              (hasArtifact ? 0 : parametersPanelSizes.minSize)
-            }
+                (hasArtifact ? 0 : parametersPanelSizes.minSize),
+            )}
+            maxSize={100}
             id="preview-panel"
             order={1}
           >

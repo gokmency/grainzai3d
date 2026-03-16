@@ -96,7 +96,7 @@ export default function EditorView() {
 
   if (isConversationLoading) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-grainz-bg-secondary-dark text-grainz-text-primary">
+      <div className="flex h-full w-full items-center justify-center bg-[#020617] text-grainz-text-primary">
         <Loader2 className="h-10 w-10 animate-spin" />
       </div>
     );
@@ -104,7 +104,7 @@ export default function EditorView() {
 
   if (!conversation) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center bg-grainz-bg-secondary-dark text-grainz-text-primary">
+      <div className="flex h-full w-full flex-col items-center justify-center bg-[#020617] text-grainz-text-primary">
         <span className="text-2xl font-medium">404</span>
         <span className="text-sm">Conversation not found</span>
       </div>

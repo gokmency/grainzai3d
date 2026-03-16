@@ -22,7 +22,7 @@ export function Layout() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-grainz-bg-secondary-dark">
+      <div className="flex min-h-screen items-center justify-center bg-[#020617]">
         <Loader2 className="h-8 w-8 animate-spin text-grainz-blue" />
       </div>
     );
@@ -47,7 +47,7 @@ export function Layout() {
           isSidebarOpen={isSidebarOpen}
           setIsSidebarOpen={setIsSidebarOpen}
         />
-        <div className="relative flex-1 overflow-auto bg-grainz-bg-dark">
+        <div className="relative flex-1 overflow-auto bg-[#020617]">
           {/* Toggle Sidebar Button - Positioned on main content area */}
           {!isMobile && user && (
             <Button
@@ -65,7 +65,7 @@ export function Layout() {
               <PanelLeft className="h-4 w-4" />
             </Button>
           )}
-          <div className="h-full bg-grainz-bg-dark">
+          <div className="h-full bg-[#020617]">
             <Outlet context={{ isSidebarOpen }} />
           </div>
         </div>

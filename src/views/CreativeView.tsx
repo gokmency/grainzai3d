@@ -129,7 +129,7 @@ export function CreativeView({
   return (
     <>
       <div
-        className="flex h-full w-full overflow-hidden bg-[#292828]"
+        className="flex h-full w-full overflow-hidden bg-[#020617]"
         ref={isMobile ? undefined : setContainerRef}
       >
         {isMobile ? (

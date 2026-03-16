@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Grainz3D AI logo">
+  <defs>
+    <linearGradient id="g" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00A6FF"/>
+      <stop offset="1" stop-color="#5EBFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#111111"/>
+  <path d="M256 86 L414 176 L414 336 L256 426 L98 336 L98 176 Z" fill="url(#g)"/>
+  <path d="M256 126 L374 194 L374 318 L256 386 L138 318 L138 194 Z" fill="#111111" opacity="0.35"/>
+  <path d="M256 158 L344 209 L344 303 L256 354 L168 303 L168 209 Z" fill="#111111" opacity="0.55"/>
+</svg>

@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+
+# Local env files (do NOT commit secrets)
+.env
+.env.*
+supabase/functions/.env
+supabase/functions/.env.*
+
+# Supabase local state
+supabase/.branches
+supabase/.temp
+
